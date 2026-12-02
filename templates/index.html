@@ -106,7 +106,7 @@
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
+                    <th>N°</th>
                     <th>Full Name</th>
                     <th>Department</th>
                     <th>Action</th>
@@ -120,7 +120,7 @@
                     <td>{{ employee.name }}</td>
                     <td>{{ employee.department }}</td>
                     <td>
-                        <form action="/delete/{{ loop.index0 }}"
+                        <form action="/delete/{{ employee.id }}"
                               method="POST">
                             <button class="delete">
                                 Delete
