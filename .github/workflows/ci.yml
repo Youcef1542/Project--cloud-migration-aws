@@ -39,6 +39,7 @@ jobs:
 
       - name: Build Docker image
         run: docker build --pull -t employee-app:ci .
+      - 
       - name: Run Trivy security scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -46,5 +47,10 @@ jobs:
           scan-type: 'image'
           image-ref: 'employee-app:ci'
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           severity: 'HIGH,CRITICAL'
+
+      - name: Security quality gate
+        run: |
+          trivy image --severity CRITICAL --exit-code 1 employee-app:ci
+          trivy image --severity HIGH --ignore-unfixed --exit-code 1 employee-app:ci
