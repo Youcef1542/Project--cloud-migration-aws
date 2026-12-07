@@ -39,3 +39,12 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t employee-app:ci .
+      - name: Run Trivy security scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: 'v0.77.0'
+          scan-type: 'image'
+          image-ref: 'employee-app:ci'
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
